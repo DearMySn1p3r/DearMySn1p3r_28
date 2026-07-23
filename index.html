@@ -80,19 +80,6 @@
   }
   .eyebrow::after{content:'';width:56px;height:1px;background:var(--tint-50);}
 
-  .badge{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:7px 15px;border-radius:999px;margin-bottom:22px;
-    background:rgba(255,255,255,.75);border:1.5px solid var(--ring);
-    font-size:11.5px;font-weight:800;color:var(--pink-deep);
-    box-shadow:0 3px 12px rgba(248,153,179,.16);
-  }
-  .badge i{
-    width:6px;height:6px;border-radius:50%;background:var(--pink);
-    display:block;animation:pulse 1.8s ease-in-out infinite;
-  }
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
-
   h1{
     margin:0 0 22px;font-size:clamp(38px,7vw,62px);line-height:1.16;
     font-weight:900;letter-spacing:-1.8px;color:#7A5464;word-break:keep-all;
@@ -206,8 +193,9 @@
   .wp-fill{position:absolute;inset:0;border-radius:14px;opacity:.75;
     background:linear-gradient(135deg,#ffd6e7 0%,#ffb3c6 50%,#ff99b5 100%);}
   .wp-img{
-    position:absolute;inset:0;width:100%;height:100%;
-    object-fit:cover;display:block;border-radius:14px;
+    position:relative;z-index:1;
+    width:36px;height:36px;object-fit:contain;display:block;
+    filter:drop-shadow(0 2px 6px rgba(200,80,120,.28));
   }
   .wp-cam{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;
     background:rgba(255,255,255,.95);border:1px solid var(--ring);
@@ -290,8 +278,6 @@
   <main class="hero">
     <section>
       <div class="eyebrow">화면 위에 살포시 올려두는 타이머</div>
-
-      <div class="badge"><i></i>✨ v1.0.0 Pre-release 출시!</div>
 
       <h1>
         집중할 땐<br>
