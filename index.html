@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MomoTimer — 몽글몽글 집중 타이머</title>
-<meta name="description" content="Windows · macOS에서 쓰는 핑크빛 플로팅 집중 타이머. 사진 커스텀, 집중 앱 추적, 정시 알람까지 한 곳에.">
+<meta name="description" content="Windows · macOS에서 쓰는 핑크빛 플로팅 집중 타이머. 사진 커스텀, 정시 알람, 6가지 테마에 설정 저장까지.">
 <link rel="icon" type="image/png" href="MOMO.png">
 <link rel="apple-touch-icon" href="MOMO.png">
 
@@ -197,6 +197,9 @@
     width:36px;height:36px;object-fit:contain;display:block;
     filter:drop-shadow(0 2px 6px rgba(200,80,120,.28));
   }
+  .wp-lock{position:absolute;top:6px;right:29px;width:20px;height:20px;border-radius:50%;
+    background:var(--pink);border:1px solid var(--pink);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:8px;z-index:2;}
   .wp-cam{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;
     background:rgba(255,255,255,.95);border:1px solid var(--ring);
     display:flex;align-items:center;justify-content:center;font-size:9px;z-index:2;}
@@ -246,6 +249,41 @@
   .lc:first-child{margin-left:0;}
   .lc.f{background:var(--tint-50);}
 
+
+  /* ── 기능 ── */
+  .feats{padding:0 0 96px;}
+  .feats-head{margin-bottom:28px;}
+  .feats-head h2{
+    margin:0;font-size:clamp(26px,4vw,36px);font-weight:900;
+    letter-spacing:-1.2px;color:#7A5464;word-break:keep-all;
+  }
+  .fgrid{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fit,minmax(238px,1fr));
+  }
+  .feat{
+    padding:24px 22px;border-radius:20px;
+    border:1.5px solid var(--ring);background:rgba(255,255,255,.72);
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .feat:hover{transform:translateY(-3px);background:#fff;box-shadow:0 10px 26px var(--glow);}
+  .feat .fi{
+    width:40px;height:40px;border-radius:13px;margin-bottom:14px;
+    display:flex;align-items:center;justify-content:center;font-size:19px;
+    background:var(--tint-22);
+  }
+  .feat h3{
+    margin:0 0 7px;font-size:14.5px;font-weight:800;color:var(--ink);
+    letter-spacing:-.3px;
+  }
+  .feat p{
+    margin:0;font-size:12.5px;line-height:1.75;font-weight:600;
+    color:var(--ink-soft);word-break:keep-all;
+  }
+  @media(max-width:959px){
+    .feats-head{text-align:center;}
+  }
+
   /* ── 꼬리말 ── */
   footer{
     position:relative;z-index:1;text-align:center;
@@ -285,8 +323,9 @@
       </h1>
 
       <p class="lede">
-        귀엽고 말랑한 플로팅 위젯 하나로 집중 시간을 알뜰살뜰 관리해요.
-        좋아하는 사진을 올려두고 색도 골라서, 내 화면 위에 딱 맞게 꾸며보세요 🍓
+        화면 한 켠에 올려두는 말랑한 타이머. START 한 번이면 집중한 시간이 차곡차곡 쌓이고,
+        쉬어갈 때가 되면 다정하게 불러줍니다. 좋아하는 사진과 색으로 꾸며두면
+        다음에 켜도 그 모습 그대로예요 🍓
       </p>
 
       <div class="grabs">
@@ -325,9 +364,10 @@
 
       <div class="chips">
         <span class="chip">📸 사진 커스텀</span>
-        <span class="chip">🎯 집중 앱 추적</span>
+        <span class="chip">🔒 사진 잠금</span>
         <span class="chip">🔔 정시 알람</span>
         <span class="chip">🎨 6가지 테마</span>
+        <span class="chip">💾 설정 저장</span>
         <span class="chip">🖥️ 플로팅 위젯</span>
       </div>
     </section>
@@ -354,6 +394,7 @@
             <div class="w-photo">
               <div class="wp-fill"></div>
               <img class="wp-img" src="MOMO.png" alt="" onerror="this.remove()">
+              <div class="wp-lock">🔒</div>
               <div class="wp-cam">📷</div>
             </div>
 
@@ -368,10 +409,6 @@
                 <span class="ws-lbl">알람 (분)</span>
                 <span class="ws-val">25</span>
               </div>
-              <div class="w-sel">
-                <span class="ws-lbl">집중 앱</span>
-                <span class="ws-val">Figma</span>
-              </div>
             </div>
 
             <div class="w-alarm">
@@ -382,7 +419,7 @@
               </div>
             </div>
 
-            <div class="w-status">♡ figma 집중 중</div>
+            <div class="w-status">♡ 집중 중</div>
 
             <div class="w-themes">
               <div class="wth-dot active" style="background:#F899B3"></div>
@@ -404,6 +441,51 @@
       </div>
     </section>
   </main>
+
+  <section class="feats">
+    <div class="feats-head">
+      <div class="eyebrow">무엇을 할 수 있나요</div>
+      <h2>작지만 야무진 기능들</h2>
+    </div>
+
+    <div class="fgrid">
+      <div class="feat">
+        <div class="fi">🖥️</div>
+        <h3>플로팅 위젯</h3>
+        <p>테두리 없는 말랑한 창이 화면 위에 살포시. 어디든 끌어다 놓고, 필요하면 최소화까지.</p>
+      </div>
+
+      <div class="feat">
+        <div class="fi">💾</div>
+        <h3>설정 저장</h3>
+        <p>테마도 사진도 알람 시간도, 앱을 껐다 켜면 마지막 모습 그대로. 매번 다시 설정할 필요 없어요.</p>
+      </div>
+
+      <div class="feat">
+        <div class="fi">⏱️</div>
+        <h3>누적 타이머</h3>
+        <p>START 하나로 집중 시작. 진행률 바가 같이 차오르고, 언제든 멈추거나 리셋할 수 있어요.</p>
+      </div>
+
+      <div class="feat">
+        <div class="fi">🔔</div>
+        <h3>정시 알람</h3>
+        <p>원하는 분 단위로 설정해두면 “잠깐, 쉬어가요!” 하고 다정하게 불러줍니다.</p>
+      </div>
+
+      <div class="feat">
+        <div class="fi">📸</div>
+        <h3>사진 프레임</h3>
+        <p>좋아하는 사진을 올려두세요. 확대도 이동도 자유롭고, 🔒 잠가두면 실수로 틀어질 일도 없어요.</p>
+      </div>
+
+      <div class="feat">
+        <div class="fi">🎨</div>
+        <h3>색상 테마</h3>
+        <p>핑크 · 로즈 · 라벤더 · 민트 · 피치 · 스카이 6종. 위젯 전체가 골라둔 색을 따라 바뀝니다.</p>
+      </div>
+    </div>
+  </section>
 </div>
 
 <footer>
